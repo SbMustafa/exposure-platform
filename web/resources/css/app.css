@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+/* Classes built dynamically in Blade (grade-{A..F}, sev-{severity}). */
+@source inline("grade-{A,B,C,D,F} sev-{critical,high,medium,low,info}");
+
+/* Class-based dark mode: the <html> element carries .dark (set server-side + a no-flash head script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter var', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Brand: a distinctive indigo-violet, not the default blue. */
+    --color-brand-50: oklch(0.97 0.02 285);
+    --color-brand-100: oklch(0.93 0.05 285);
+    --color-brand-200: oklch(0.87 0.08 285);
+    --color-brand-400: oklch(0.64 0.18 285);
+    --color-brand-500: oklch(0.56 0.21 285);
+    --color-brand-600: oklch(0.49 0.22 286);
+    --color-brand-700: oklch(0.43 0.20 287);
+    --color-brand-900: oklch(0.30 0.12 288);
+
+    /* Semantic surface/text/line tokens. Values below are light mode; .dark overrides them,
+       so every bg-surface / text-ink / border-line utility flips automatically. */
+    --color-bg: oklch(0.985 0.003 285);
+    --color-surface: oklch(1 0 0);
+    --color-surface-muted: oklch(0.967 0.004 286);
+    --color-surface-raised: oklch(1 0 0);
+    --color-ink: oklch(0.21 0.02 285);
+    --color-muted: oklch(0.47 0.02 286);
+    --color-faint: oklch(0.62 0.02 286);
+    --color-line: oklch(0.92 0.004 286);
+    --color-line-strong: oklch(0.87 0.006 286);
+
+    --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Menlo', monospace;
+
+    /* Ambient mesh glow behind the page. */
+    --mesh-a: oklch(0.56 0.21 285 / 0.07);
+    --mesh-b: oklch(0.64 0.18 320 / 0.05);
+    --card-glow: 0 1px 2px oklch(0 0 0 / 0.05);
+    --card-ring: transparent;
+}
+
+/* Dark palette: deep slate with a faint violet cast, tuned for contrast. */
+.dark {
+    --color-bg: oklch(0.17 0.01 285);
+    --color-surface: oklch(0.21 0.013 285);
+    --color-surface-muted: oklch(0.25 0.014 285);
+    --color-surface-raised: oklch(0.24 0.014 285);
+    --color-ink: oklch(0.96 0.004 285);
+    --color-muted: oklch(0.72 0.012 286);
+    --color-faint: oklch(0.58 0.012 286);
+    --color-line: oklch(0.30 0.014 285);
+    --color-line-strong: oklch(0.37 0.016 285);
+    --color-brand-50: oklch(0.30 0.09 286);
+    --color-brand-100: oklch(0.34 0.10 286);
+    --color-brand-600: oklch(0.58 0.20 285);
+    --color-brand-700: oklch(0.66 0.19 285);
+    --mesh-a: oklch(0.58 0.22 285 / 0.20);
+    --mesh-b: oklch(0.55 0.20 320 / 0.14);
+    --card-glow: 0 0 0 1px oklch(1 0 0 / 0.03), 0 10px 34px oklch(0 0 0 / 0.40);
+    --card-ring: oklch(1 0 0 / 0.06);
+}
+
+html {
+    color-scheme: light;
+    background-color: var(--color-bg);
+}
+html.dark {
+    color-scheme: dark;
+}
+
+@layer base {
+    body {
+        color: var(--color-ink);
+        min-height: 100vh;
+    }
+    /* Ambient futuristic mesh behind everything. */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(55rem 38rem at 10% -10%, var(--mesh-a), transparent 60%),
+            radial-gradient(48rem 38rem at 112% 4%, var(--mesh-b), transparent 55%);
+    }
+}
+
+@utility card {
+    @apply rounded-2xl border border-line bg-surface p-6;
+    box-shadow: var(--card-glow);
+    border-top-color: var(--card-ring);
+}
+
+/* Gradient text for titles / logo. */
+@utility text-gradient {
+    background-image: linear-gradient(120deg, var(--color-brand-600), oklch(0.62 0.20 330));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    box-shadow: 0 6px 20px color-mix(in oklch, var(--color-brand-600) 35%, transparent);
+    &:hover {
+        box-shadow: 0 8px 26px color-mix(in oklch, var(--color-brand-600) 48%, transparent);
+    }
+}
+
+@utility btn-secondary {
+    @apply btn border border-line-strong bg-surface text-ink hover:bg-surface-muted;
+}
+
+@utility btn-danger {
+    @apply btn border border-red-300 bg-surface text-red-600 hover:bg-red-50 dark:border-red-500/40 dark:text-red-400 dark:hover:bg-red-500/10;
+}
+
+@utility btn-link {
+    @apply text-sm font-medium text-brand-600 hover:text-brand-700 hover:underline;
+}
+
+@utility label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+}
+
+@utility input {
+    @apply block w-full rounded-lg border border-line-strong bg-surface px-3 py-2.5 text-ink placeholder:text-faint focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+}
+
+@utility error {
+    @apply mt-1.5 text-sm text-red-600 dark:text-red-400;
+}
+
+@utility badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+/* Severity: tuned for both themes. */
+@utility sev-critical {
+    @apply bg-red-600 text-white;
+}
+@utility sev-high {
+    @apply bg-orange-100 text-orange-800 ring-1 ring-orange-300 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-500/30;
+}
+@utility sev-medium {
+    @apply bg-amber-50 text-amber-800 ring-1 ring-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30;
+}
+@utility sev-low {
+    @apply bg-surface-muted text-muted ring-1 ring-line-strong;
+}
+@utility sev-info {
+    @apply bg-sky-50 text-sky-700 ring-1 ring-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/30;
+}
+
+@utility grade-A { @apply text-emerald-600 dark:text-emerald-400; }
+@utility grade-B { @apply text-lime-600 dark:text-lime-400; }
+@utility grade-C { @apply text-amber-500 dark:text-amber-400; }
+@utility grade-D { @apply text-orange-600 dark:text-orange-400; }
+@utility grade-F { @apply text-red-600 dark:text-red-400; }
+
+/* Semantic helpers for views. */
+@utility bg-bg { background-color: var(--color-bg); }
+@utility bg-surface { background-color: var(--color-surface); }
+@utility bg-surface-muted { background-color: var(--color-surface-muted); }
+@utility bg-surface-raised { background-color: var(--color-surface-raised); }
+@utility text-ink { color: var(--color-ink); }
+@utility text-muted { color: var(--color-muted); }
+@utility text-faint { color: var(--color-faint); }
+@utility border-line { border-color: var(--color-line); }
+@utility border-line-strong { border-color: var(--color-line-strong); }
+@utility divide-line {
+    & > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-line); }
+}
+@utility ring-line { --tw-ring-color: var(--color-line); }
