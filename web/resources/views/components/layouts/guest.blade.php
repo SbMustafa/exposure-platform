@@ -7,5 +7,6 @@
             {{ $slot }}
         </div>
         <div class="mt-6 flex items-center justify-center gap-3"><x-theme-switch /><x-locale-switch /></div>
+        <x-leakcheck-attribution class="mt-4 text-center" />
     </div>
 </x-layouts.base>

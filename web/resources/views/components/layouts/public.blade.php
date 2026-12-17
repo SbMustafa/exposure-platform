@@ -19,5 +19,6 @@
     <main>{{ $slot }}</main>
     <footer class="mt-24 border-t border-line-strong py-8 text-center text-sm text-muted">
         {{ __('Nous n’analysons que les éléments dont vous prouvez être propriétaire.') }}
+        <x-leakcheck-attribution class="mt-2" />
     </footer>
 </x-layouts.base>

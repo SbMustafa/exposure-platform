@@ -56,6 +56,7 @@
                     @error($key)<div class="mb-6 rounded-lg bg-red-50 p-4 text-sm text-red-700 ring-1 ring-red-200" role="alert">{{ $message }}</div>@enderror
                 @endforeach
                 {{ $slot }}
+                <x-leakcheck-attribution class="mt-12 text-center" />
             </main>
         </div>
     </div>
